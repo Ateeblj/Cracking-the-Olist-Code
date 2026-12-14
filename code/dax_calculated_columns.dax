@@ -1,0 +1,32 @@
+// DAX calculated columns (excluding Power BI's auto date tables)
+
+DateTable[Year] =
+YEAR(DateTable[Date])
+
+DateTable[MonthNo] =
+MONTH(DateTable[Date])
+
+DateTable[MonthName] =
+FORMAT(DateTable[Date], "MMM")
+
+olist_orders_dataset[Delivery Days] =
+DATEDIFF(olist_orders_dataset[order_purchase_timestamp], olist_orders_dataset[order_delivered_customer_date], DAY)
+
+olist_orders_dataset[Is Late] =
+IF(olist_orders_dataset[order_delivered_customer_date] > olist_orders_dataset[order_estimated_delivery_date], "Late", "On Time")
+
+olist_customers_dataset[Customer Type] =
+VAR CU = olist_customers_dataset[customer_unique_id]
+VAR OrderCount =
+    CALCULATE(
+        DISTINCTCOUNT(olist_orders_dataset[order_id]),
+        FILTER(
+            ALL(olist_customers_dataset),
+            olist_customers_dataset[customer_unique_id] = CU
+        )
+    )
+RETURN
+IF(OrderCount > 1, "Repeat", "One-time")
+
+olist_orders_dataset[Order Date] =
+DATE(YEAR(olist_orders_dataset[order_purchase_timestamp]), MONTH(olist_orders_dataset[order_purchase_timestamp]), DAY(olist_orders_dataset[order_purchase_timestamp]))

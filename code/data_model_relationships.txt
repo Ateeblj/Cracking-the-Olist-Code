@@ -1,0 +1,8 @@
+               FromTableName        FromColumnName                       ToTableName          ToColumnName  IsActive Cardinality CrossFilteringBehavior  FromKeyCount ToKeyCount  RelyOnReferentialIntegrity
+ olist_order_reviews_dataset              order_id              olist_orders_dataset              order_id         1         M:1                 Single         98676       None                           0
+   olist_order_items_dataset              order_id              olist_orders_dataset              order_id         1         M:1                 Single         98669       None                           0
+   olist_order_items_dataset            product_id            olist_products_dataset            product_id         1         M:1                 Single         32954       None                           0
+   olist_order_items_dataset             seller_id             olist_sellers_dataset             seller_id         1         M:1                 Single          3098       None                           0
+olist_order_payments_dataset              order_id              olist_orders_dataset              order_id         1         M:1                 Single         99443       None                           0
+        olist_orders_dataset           customer_id           olist_customers_dataset           customer_id         1         M:1                 Single         99444       None                           0
+      olist_products_dataset product_category_name product_category_name_translation product_category_name         1         M:1                 Single            77       None                           0

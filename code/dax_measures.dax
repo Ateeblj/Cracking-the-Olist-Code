@@ -1,0 +1,58 @@
+// DAX measures extracted from Power_bi2_project.pbix (table: _Measures)
+
+Total Revenue =
+SUM(olist_order_items_dataset[price])
+
+Total Freight =
+SUM(olist_order_items_dataset[freight_value])
+
+Total Orders =
+DISTINCTCOUNT(olist_orders_dataset[order_id])
+
+Average Order Value =
+DIVIDE([Total Revenue], [Total Orders])
+
+Total Customers =
+DISTINCTCOUNT(olist_customers_dataset[customer_unique_id])
+
+Average Review Score =
+AVERAGE(olist_order_reviews_dataset[review_score])
+
+Delivered Orders =
+CALCULATE([Total Orders], olist_orders_dataset[order_status] = "delivered")
+
+Avg Delivery Days =
+AVERAGEX(
+    FILTER(olist_orders_dataset, olist_orders_dataset[order_status] = "delivered"),
+    DATEDIFF(olist_orders_dataset[order_purchase_timestamp], olist_orders_dataset[order_delivered_customer_date], DAY)
+)
+
+Cancellation Rate =
+DIVIDE(
+    CALCULATE([Total Orders], olist_orders_dataset[order_status] = "canceled"),
+    [Total Orders]
+)
+
+On-Time Delivery % =
+DIVIDE(
+    CALCULATE([Delivered Orders], olist_orders_dataset[order_delivered_customer_date] <= olist_orders_dataset[order_estimated_delivery_date]),
+    [Delivered Orders]
+)
+
+One Star Reviews =
+CALCULATE(COUNTROWS(olist_order_reviews_dataset), olist_order_reviews_dataset[review_score] = 1)
+
+Customers with Multiple Orders =
+CALCULATE(
+    DISTINCTCOUNT(olist_customers_dataset[customer_unique_id]),
+    olist_customers_dataset[Customer Type] = "Repeat"
+)
+
+Repeat Customer Rate =
+DIVIDE([Customers with Multiple Orders], [Unique Customers])
+
+Unique Customers =
+DISTINCTCOUNT(olist_customers_dataset[customer_unique_id])
+
+Category Rank =
+RANKX(ALL(product_category_name_translation[product_category_name_english]), [One Star Reviews], , DESC)

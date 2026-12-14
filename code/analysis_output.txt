@@ -1,0 +1,33 @@
+Delivered orders: 96,470 | late rate: 8.11%
+
+Review score distribution (% of orders):
+ review_score     1    2     3     4     5
+On-time        6.6  2.6   8.0  20.3  62.4
+Late          46.2  7.9  11.4  12.4  22.2
+
+Average review score:
+ late
+On-time    4.29
+Late       2.57
+Name: review_score, dtype: float64
+
+Same-state vs cross-state:
+              orders  late_orders  late_rate
+Same state    34701         2103       6.06
+Cross state   61769         5723       9.27
+Cross-state orders are 53% more likely to be late
+
+SP sellers: share of all orders = 71%
+SP -> top destinations by volume:
+                 orders  late_rate
+customer_state                   
+SP               30735       6.22
+RJ                8158      15.49
+MG                7440       6.34
+RS                3596       7.59
+PR                3119       5.35
+SC                2327      11.00
+
+If SP->RJ matched SP's own same-state late rate (6.2%): ~756 fewer late orders, ~299 fewer 1-star reviews
+
+Unique customers: 96,096 | repeat customers: 3.12%
